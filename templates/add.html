@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}: add expense{% endblock %}
+
+{% block main %}
+<h1>Add an expense to {{ group.name }}</h1>
+<form method="post">
+    <label for="description">Description</label>
+    <input id="description" name="description" value="{{ form.description if form }}" placeholder="Dinner" required autofocus>
+
+    <label for="amount">Amount (₱)</label>
+    <input id="amount" name="amount" inputmode="decimal" value="{{ form.amount if form }}" placeholder="900.00" required>
+
+    <label for="paid_by">Paid by</label>
+    <select id="paid_by" name="paid_by" required>
+        <option value="" disabled {{ "selected" if not form }}>Choose a member</option>
+        {% for m in members %}
+        <option value="{{ m.id }}" {{ "selected" if form and form.paid_by == m.id|string }}>{{ m.name }}</option>
+        {% endfor %}
+    </select>
+
+    <fieldset>
+        <legend>Split equally between</legend>
+        {% for m in members %}
+        <label class="check">
+            <input type="checkbox" name="shared_by" value="{{ m.id }}"
+                {{ "checked" if not form or m.id|string in form.getlist("shared_by") }}>
+            {{ m.name }}
+        </label>
+        {% endfor %}
+    </fieldset>
+
+    <button type="submit">Add expense</button>
+    <a href="/g/{{ group.code }}">Cancel</a>
+</form>
+{% endblock %}

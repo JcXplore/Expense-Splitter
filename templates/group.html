@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}: {{ group.name }}{% endblock %}
+
+{% block main %}
+<h1>{{ group.name }}</h1>
+<p class="muted">Share this page's link with the group. Members: {{ members|map(attribute="name")|join(", ") }}</p>
+<p><a class="button" href="/g/{{ group.code }}/add">Add an expense</a></p>
+
+<h2>Settle up</h2>
+{% if payments %}
+<ul class="payments">
+    {% for debtor, creditor, cents in payments %}
+    <li>
+        <span><strong>{{ names[debtor] }}</strong> pays <strong>{{ names[creditor] }}</strong> {{ cents|peso }}</span>
+        <form method="post" action="/g/{{ group.code }}/settle">
+            <input type="hidden" name="from_member" value="{{ debtor }}">
+            <input type="hidden" name="to_member" value="{{ creditor }}">
+            <input type="hidden" name="amount_cents" value="{{ cents }}">
+            <button type="submit">Mark as paid</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% elif expenses %}
+<p class="done">✓ Everyone is settled up.</p>
+{% else %}
+<p class="muted">No expenses yet.</p>
+{% endif %}
+
+<h2>Balances</h2>
+<table>
+    {% for m in members %}
+    {% set b = balances[m.id] %}
+    <tr>
+        <td>{{ m.name }}</td>
+        <td class="num {{ 'pos' if b > 0 else 'neg' if b < 0 }}">
+            {% if b > 0 %}is owed {{ b|peso }}{% elif b < 0 %}owes {{ (-b)|peso }}{% else %}even{% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Expenses</h2>
+{% if expenses %}
+<table>
+    <tr><th>Description</th><th>Paid by</th><th class="num">Amount</th></tr>
+    {% for e in expenses %}
+    <tr><td>{{ e.description }}</td><td>{{ names[e.paid_by] }}</td><td class="num">{{ e.amount_cents|peso }}</td></tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="muted">Nothing here yet.</p>
+{% endif %}
+
+{% if settlements %}
+<h2>Payments made</h2>
+<ul>
+    {% for s in settlements %}
+    <li>✓ {{ names[s.from_member] }} paid {{ names[s.to_member] }} {{ s.amount_cents|peso }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

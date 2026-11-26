@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>Create a group</h1>
+<p>Track shared expenses for a trip, a household, or a study group. You'll get a link to share with everyone.</p>
+<form method="post">
+    <label for="name">Group name</label>
+    <input id="name" name="name" value="{{ form.name if form }}" placeholder="Baguio trip" required autofocus>
+
+    <label for="members">Members (one per line)</label>
+    <textarea id="members" name="members" rows="5" placeholder="Ana&#10;Ben&#10;Cara" required>{{ form.members if form }}</textarea>
+
+    <button type="submit">Create group</button>
+</form>
+{% endblock %}

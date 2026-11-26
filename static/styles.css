@@ -1,0 +1,44 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #1f2328;
+    background: #f6f7f9;
+    line-height: 1.5;
+}
+
+header { background: #1f6f5c; padding: 0.75rem 1rem; }
+header a { color: #fff; font-weight: 700; text-decoration: none; }
+
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+
+label { display: block; margin-top: 1rem; font-weight: 600; }
+label.check { font-weight: 400; margin-top: 0.25rem; }
+input:not([type=checkbox]), select, textarea {
+    box-sizing: border-box; width: 100%; padding: 0.5rem; font: inherit;
+    border: 1px solid #c4c9d0; border-radius: 6px;
+}
+fieldset { margin-top: 1rem; border: 1px solid #c4c9d0; border-radius: 6px; }
+
+button, .button {
+    display: inline-block; margin-top: 1rem; padding: 0.5rem 1rem; font: inherit;
+    color: #fff; background: #1f6f5c; border: 0; border-radius: 6px;
+    text-decoration: none; cursor: pointer;
+}
+button:hover, .button:hover { background: #17574a; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 0.5rem; border-bottom: 1px solid #e3e6ea; text-align: left; }
+.num { text-align: right; }
+.pos { color: #1a7f37; }
+.neg { color: #b42318; }
+
+.payments { list-style: none; padding: 0; }
+.payments li {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; background: #fff; border-radius: 6px;
+}
+.payments button { margin: 0; }
+
+.muted { color: #59636e; }
+.done { color: #1a7f37; font-weight: 600; }
+.error { padding: 0.75rem; color: #b42318; background: #fdecea; border-radius: 6px; }
